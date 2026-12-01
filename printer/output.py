@@ -1,4 +1,3 @@
-def print_pack(packeg:list):
-    for i in range(1, len(packeg)+1):
-        print(f"Card {i}: {packeg[i-1][1]}{packeg[i-1][2]}")
+def print_player_hand(packeg: list):
+    print(f"Your hand: {", ".join(f"[{i}]: {item[1]}{item[2]}" for i, item in enumerate(packeg, 1))}")
 
