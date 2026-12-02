@@ -26,6 +26,7 @@ def change_player_list(list_of_player:list, cards:list):
 def diller_list(list_of_diller:list, cards:list)->list:
     counts = counts_val(list_of_diller)
     level = creat_level(counts, list_of_diller)
+    replas = 0
     if level == 7:
         list_of_diller = change_diller_list(list_of_diller, cards, 3)
         replas = 3
@@ -44,6 +45,46 @@ def diller_list(list_of_diller:list, cards:list)->list:
     elif level in [1,2,3]:
         list_of_diller = list_of_diller
     return list_of_diller, replas
+
+
+
+def comparisons(list_of_player, list_of_diller):
+    counts_player = counts_val(list_of_player)
+    counts_diller = counts_val(list_of_diller)
+
+    if counts_diller == counts_player:
+        return "draw"
+    level_player = creat_level(counts_player, list_of_player)
+    level_diller = creat_level(counts_diller, list_of_diller)
+
+    if level_player < level_diller:
+        winner = "player"
+    elif level_diller < level_player:
+        winner = "computer"
+
+    if level_player == level_diller:
+
+        while True:
+            if counts_diller == counts_player:
+                return "draw"
+
+            high_player = find_the_high(counts_player)
+            high_diller = find_the_high(counts_diller)
+
+            if high_player > high_diller:
+
+                winner = "player"
+                break
+            elif high_diller > high_player:
+
+                winner = "computer"
+                break
+            elif high_player == high_diller:
+                del counts_player[high_player]
+                del counts_diller[high_diller]
+                continue
+    if winner:
+        return winner
         
         
 

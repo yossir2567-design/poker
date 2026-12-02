@@ -66,3 +66,22 @@ def change_diller_list(list_of_diller:list, cards:list, num:int):
         list_of_diller.pop(0)
         list_of_diller.append(cards.pop(0))
     return list_of_diller
+
+
+
+
+
+def find_the_high(counts_hand):
+    max_hand = 0
+    for k,v in counts_hand.items():
+        if v >= 2:
+            continue
+        if k > max_hand:
+            max_hand = k
+    return max_hand
+        
+
+
+
+
+

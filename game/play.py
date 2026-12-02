@@ -1,4 +1,4 @@
-from db.cards import deck
+
 
 from funcations.funcations import *
 from printer.output import *
@@ -32,20 +32,48 @@ def diller_turn(list_of_diller, cards):
 
 
 def play_pokker():
-    cards = shuffling_cards(deck)
+    points_player = 0
+    points_diller = 0
+    
+    for i in range(1,11):
+        print()
+        print(f"Hand {i} of 10 | Score: You {points_player} - Computer {points_diller}")
+        
+        from db.cards import deck
+        c = deck.copy()
+        cards = shuffling_cards(c)
 
-    list_of_player = dealing_cards(cards)
-    list_of_diller = sorted(dealing_cards(cards))
-    list_of_player, replases = player_turn(list_of_player, cards)
+        list_of_player = dealing_cards(cards)
+        list_of_diller = sorted(dealing_cards(cards))
+        list_of_player, replases = player_turn(list_of_player, cards)
 
 
-    list_of_diller, replases_of_diller = diller_turn(list_of_diller, cards)
-    print(f"Cards replaced: you {replases}, computer {replases_of_diller}.")
+        list_of_diller, replases_of_diller = diller_turn(list_of_diller, cards)
+        print(f"Cards replaced: you {replases}, computer {replases_of_diller}.")
 
-    print_hand(list_of_player, "Your final hand: ")
-    print_hand(list_of_diller, "Computer hand: ")
+        print_hand(list_of_player, "Your final hand: ")
+        print_hand(list_of_diller, "Computer hand: ")
 
+        winner = comparisons(list_of_player, list_of_diller)
+        if winner == "draw":
+            print("It's a draw!")
+        elif winner == "player":
+            points_player += 1
+            print("You win the hand!")
+            
 
+        elif winner == "computer":
+            points_diller += 1
+            print("Computer win the hand!")
+
+        print(f"Score: You {points_player} - Computer {points_diller}\n\n\n")
+
+    if points_player > points_diller:
+        print("The winner is: You!")
+    elif points_diller > points_player:
+        print("The winner is: Computer!")
+    else:
+        print("The game ended in a draw.")
    
 
     
